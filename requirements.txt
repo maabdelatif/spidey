@@ -1,0 +1,9 @@
+aiohttp
+aiosignal
+async-timeout
+backoff
+beautifulsoup4
+bs4
+pytest
+pytest-asyncio
+pytest-mock
