@@ -6,30 +6,33 @@ A simple web crawler written in Python
 Getting Started
 ===============
 
-Run the following command to install dependencies (you could do this in docker container or virtual environment as to not pollute your environment)
+Dependencies are managed with [uv](https://docs.astral.sh/uv/). Install them (into a local `.venv`) with
 
 ```shell
-pip3 install -r requirements.txt
+uv sync
 ```
 
-Run the script directly
-```shell
-./spidey.py
-```
+Run the script
 
-or through Python3
 ```shell
-python3 -m spidey.py
+uv run spidey.py
 ```
 
 Or provide a url to crawl
 ```shell
-./spidey.py https://bbc.co.uk
+uv run spidey.py https://bbc.co.uk
 ```
 
 To run the tests
 ```shell
-python3 -m pytest
+uv run pytest
+```
+
+To add or upgrade dependencies
+```shell
+uv add <package>        # runtime dependency
+uv add --dev <package>  # dev/test dependency
+uv lock --upgrade       # upgrade everything within constraints
 ```
 
 Design

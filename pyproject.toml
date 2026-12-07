@@ -1,0 +1,18 @@
+[project]
+name = "spidey"
+version = "0.1.0"
+description = "A simple web crawler written in Python"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "aiohttp>=3.14.5",
+    "aiosignal>=1.4.0",
+    "beautifulsoup4>=4.15.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "pytest-mock>=3.17.0",
+]
