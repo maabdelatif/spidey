@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 import aiohttp
 import asyncio
-import backoff
 import logging
+import random
 import urllib.parse
 import sys
 from bs4 import BeautifulSoup, SoupStrainer
@@ -110,14 +110,20 @@ async def parser(htmls: asyncio.Queue, urls: asyncio.Queue) -> None:
         htmls.task_done()
 
 
-@backoff.on_exception(
-    backoff.expo,
-    aiohttp.ClientError,
-    max_tries=6,
-)
-async def fetch(url, client) -> str:
-    async with client.get(url) as response:
-        return await response.text()
+async def fetch(url, client, max_tries: int = 6) -> str:
+    """
+    GET url, retrying on aiohttp.ClientError with exponential backoff
+    (1s, 2s, 4s, ...) and full jitter, up to max_tries attempts
+    """
+    for attempt in range(max_tries):
+        try:
+            async with client.get(url) as response:
+                return await response.text()
+        except aiohttp.ClientError:
+            if attempt == max_tries - 1:
+                raise
+            await asyncio.sleep(random.uniform(0, 2**attempt))
+    raise AssertionError("unreachable")
 
 
 async def crawler(

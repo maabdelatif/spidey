@@ -85,13 +85,14 @@ async def test_crawler(urls, response, mocker):
     mocker.patch("aiohttp.ClientSession.get", return_value=response)
     htmls = asyncio.Queue()
     # run crawler to fetch url and put html
-    task = asyncio.create_task(crawler(urls, htmls, aiohttp.ClientSession()))
-    await asyncio.sleep(1)
-    # has crawler consumed the url
-    assert urls.empty() == True
-    # has crawler fetched the html body
-    assert (await htmls.get())[1] == "<html>mocked response</html>"
-    task.cancel()
+    async with aiohttp.ClientSession() as client:
+        task = asyncio.create_task(crawler(urls, htmls, client))
+        await asyncio.sleep(1)
+        # has crawler consumed the url
+        assert urls.empty() == True
+        # has crawler fetched the html body
+        assert (await htmls.get())[1] == "<html>mocked response</html>"
+        task.cancel()
 
 
 def test_allowed_subdomains():
